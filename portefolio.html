@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amandine Colomb - Etudiante en Systèmes et Réseaux</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        /* Layout avec sidebar */
+        .container-fluid {
+            padding: 0;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        /* Photo de profil */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        
+        /* Navigation */
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-nav a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-nav a:hover, 
+        .sidebar-nav a.active {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Section styles */
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            width: 2px;
+            height: 100%;
+            background-color: var(--secondary-color);
+        }
+        
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            width: 12px;
+            height: 12px;
+            background: var(--secondary-color);
+            border-radius: 50%;
+        }
+        
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Progress bars */
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Badges */
+        .badge {
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 20px;
+            margin: 0 5px 10px 0;
+        }
+        
+        /* Contact info */
+        .contact-info {
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-right: 10px;
+        }
+        
+        /* Buttons */
+        .btn-download {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-download:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .profile-img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        
+        /* Accroche */
+        .accroche {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <img src="amandinecolomb.png" alt="Amandine Colomb" class="profile-img rounded-circle">
+        <h4 class="text-center mb-4">Amandine Colomb</h4>
+        <p class="text-center mb-4">Etudiante en <br> Systèmes et Réseaux</p>
+        
+        <ul class="sidebar-nav">
+            <li><a href="#cv" class="active">CV</a></li>
+            <li><a href="#compte-rendu">Compte Rendu</a></li>
+        </ul>
+        
+        <div class="text-center mt-4">
+            <a href="tech-si.colomb-ynov.pdf" class="btn-download" download>
+                <i class="bi bi-download me-2"></i>Télécharger mon CV
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- CV Section -->
+        <section id="cv" class="section">
+            <h2 class="section-title">Etudiante en Systemes et réseaux</h2>
+            
+            <div class="accroche">
+                <p>Suite à processus d'orientation et en cohérence avec le marché de l'emploi, je souhaite me former au métier de technicien informatique. Par ailleurs, grâce à mes parcours, j'ai développé diverses aptitudes dont des capacités analytique et pédagogique, qui sont nécessaires dans ce métier. Enfin, j'ai l'appui d'un mentor qui m'aidera à mieux appréhender ces savoirs.</p>
+            </div>
+            
+            <!-- Navigation interne -->
+            <div class="d-flex flex-wrap mb-4">
+                <a href="#formation" class="btn btn-outline-primary me-2 mb-2">Formation</a>
+                <a href="#bases" class="btn btn-outline-primary me-2 mb-2">Bases et Applications</a>
+                <a href="#experiences" class="btn btn-outline-primary me-2 mb-2">Expériences</a>
+                <a href="#benevolat" class="btn btn-outline-primary me-2 mb-2">Bénévolat</a>
+                <a href="#loisirs" class="btn btn-outline-primary me-2 mb-2">Loisirs</a>
+                <a href="#contact" class="btn btn-outline-primary me-2 mb-2">Contact</a>
+            </div>
+            
+            <!-- Formation -->
+            <h3 id="formation" class="mt-5 mb-4">Formation</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>Préparation titre RNCP TSSR</h5>
+                        <p class="text-muted">Non validé | 8 mois | 2024</p>
+                        <p>Formation de technicien supérieur systèmes et réseaux.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>DAEU A</h5>
+                        <p class="text-muted">Université Grenoble Alpes | 2023</p>
+                        <p>Français, Anglais A2/B1, Mathématiques, Économie.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>Brevet d'aptitude aux fonctions de directeur</h5>
+                        <p class="text-muted">1ère partie | Juin 2020</p>
+                        <p>Pour accueil collectif de mineurs.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>The hacking project</h5>
+                        <p class="text-muted">Mars 2020</p>
+                        <p>HTML, CSS, notion de Ruby.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>RNCP Conseillère clientèle à distance</h5>
+                        <p class="text-muted">AFPA | 2010</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h5>BEPA Laboratoire</h5>
+                        <p class="text-muted">LPPT "Les mandailles" Chateauneuf | 2006</p>
+                        <p>Chimie, microbiologie, mathématique.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bases et Applications -->
+            <h3 id="bases" class="mt-5 mb-4">Bases et Applications</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Réseaux</h5>
+                            <p>Configuration et administration de réseaux : LAN/WAN, routage, switching, protocoles TCP/IP, DNS, DHCP.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Systèmes</h5>
+                            <p>Active Directory, serveurs Windows, environnement virtualisé, principaux cloud computing et fournisseurs de cloud.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Développement</h5>
+                            <p>Automatiser les tâches à l'aide de scripts, HTML, CSS, notions de Ruby.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Sécurité</h5>
+                            <p>Sécurité informatique : firewalls, VPN, antivirus, gestion des accès physique et informatique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Expériences -->
+            <h3 id="experiences" class="mt-5 mb-4">Expériences Professionnelles</h3>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Stage pratique - Elsys Design</h5>
+                    <p class="text-muted">Octobre à décembre 2024</p>
+                    <ul>
+                        <li>Gestion du parc avec <strong>Snipe-IT</strong></li>
+                        <li>Gestion des tickets avec <strong>GLPI</strong></li>
+                        <li>Ticketing de projet : <strong>redmine</strong></li>
+                        <li>Supervision via <strong>Centreon</strong></li>
+                        <li>Configuration de hardware : routeur</li>
+                        <li><strong>Active directory</strong></li>
+                        <li>Gestion et création de VM sur <strong>proxmox</strong></li>
+                        <li><strong>Masterisation manuelle et remise en conformité des PC</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Stages découverte</h5>
+                    <p class="text-muted">ACS et Elsys design | mars, octobre 2023</p>
+                    <ul>
+                        <li>Diagnostic de résolution de problèmes software</li>
+                        <li>Maintenance d'un switch</li>
+                        <li>Enregistrement sur des sites, groupes, listes diffusions</li>
+                        <li>Résolution de problèmes sur un environnement industriel</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Animation</h5>
+                    <p class="text-muted">Pour enfants, baby-sitter et adultes handicapés | 1 an</p>
+                </div>
+            </div>
+            
+            <!-- Bénévolat -->
+            <h3 id="benevolat" class="mt-5 mb-4">Expériences Extraprofessionnelles</h3>
+            <div class="card mb-4">
+                <div class="card-body">
+                    <ul>
+                        <li>Projet de chambre d'hôte et lancement de mon auto-entreprise</li>
+                        <li>Administration et visuel d'un forum RPG, d'un groupe Facebook >3000 membres contre le harcèlement avec l'utilisation d'un logiciel d'image</li>
+                        <li>Bénévole en MJC, association de jeu et dans un centre social dont création d'un collectif avec des professionnels</li>
+                        <li>Pompier, secourisme, sécurité d'une farfouille nationale et de courses de caisses à savons</li>
+                        <li>Aide au service de buvettes de réveillons associatif de 300 personnes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Loisirs -->
+            <h3 id="loisirs" class="mt-5 mb-4">Loisirs</h3>
+            <div class="card">
+                <div class="card-body">
+                    <ul>
+                        <li>Couture et DIY : costume historique notamment</li>
+                        <li>Nature et développement durable</li>
+                        <li>Choral, théâtre: expériences scéniques et ateliers</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Contact -->
+            <h3 id="contact" class="mt-5 mb-4">Contact</h3>
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="contact-info">
+                                <p><i class="bi bi-geo-alt-fill contact-icon"></i> Grenoble, mobilité nationale</p>
+                                <p><i class="bi bi-envelope-fill contact-icon"></i> amandine.colomb@gmail.com</p>
+								<a href="https://www.linkedin.com/in/amandine-colomb" target="_blank">
+  <img src="linkedin.png" >
+</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="contact-info">
+                                <p><i class="bi bi-telephone-fill contact-icon"></i> 07 70 61 67 98</p>
+                                <p><i class="bi bi-info-circle-fill contact-icon"></i> RQTH sans adaptations</p>
+								<a href="https://lapiequichante86.github.io/cvamandine/InfoNum.html" target="_blank">
+  <img src="site.png" >
+</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="tech-si.colomb-ynov.pdf" class="btn-download" download>
+                            <i class="bi bi-download me-2"></i>Télécharger mon CV complet
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Compte Rendu Section -->
+        <section id="compte-rendu" class="section" style="display: none;">
+            <h2 class="section-title">Comptes Rendus</h2>
+            <p class="text-center">Cette section est dédiée aux comptes rendus de mes activités professionnelles.</p>
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"></i> Les comptes rendus seront ajoutés au fur et à mesure de mes expériences.
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation entre les sections
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Masquer toutes les sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Afficher la section cible
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).style.display = 'block';
+                
+                // Mettre à jour la classe active
+                document.querySelectorAll('.sidebar-nav a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Navigation interne pour la section CV
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#cv' || this.getAttribute('href') === '#compte-rendu') return;
+                
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Téléchargement du CV
+        document.querySelectorAll('.btn-download').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Créer un lien temporaire pour le téléchargement
+                const link = document.createElement('a');
+                link.href = this.getAttribute('href');
+                link.download = 'Amandine_Colomb_CV.pdf';
+                
+                // Déclencher le téléchargement
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        });
+    </script>
+</body>
+</html>
